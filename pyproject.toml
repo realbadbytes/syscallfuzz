@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "syscallfuzz"
+version = "0.1.0"
+description = "Authorized local Linux syscall fuzzing harness with scoped eBPF monitoring."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "TALUS" }]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.1.1",
+  "ruff==0.15.20",
+  "pyright==1.1.411",
+  "import-linter==2.12",
+  "pip-audit==2.10.1",
+  "uv==0.11.15",
+]
+
+[dependency-groups]
+dev = [
+  "pytest==9.1.1",
+  "ruff==0.15.20",
+  "pyright==1.1.411",
+  "import-linter==2.12",
+  "pip-audit==2.10.1",
+  "uv==0.11.15",
+]
+
+[project.scripts]
+syscallfuzz = "syscallfuzz.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/syscallfuzz"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"schemas/syscallfuzz" = "syscallfuzz/schemas"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pyright]
+include = ["src", "tests"]
+exclude = ["Standards"]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+reportMissingTypeStubs = false
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.importlinter]
+root_package = "syscallfuzz"
+
+[[tool.importlinter.contracts]]
+name = "domain does not import adapters"
+type = "forbidden"
+source_modules = ["syscallfuzz.domain"]
+forbidden_modules = [
+  "syscallfuzz.cli",
+  "syscallfuzz.monitor",
+  "syscallfuzz.storage",
+]

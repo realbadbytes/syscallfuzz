@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://talus.local/schemas/syscallfuzz/finding.v1.schema.json",
+  "title": "syscallfuzz.finding",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["finding_id", "run_id", "severity", "kind", "summary"],
+  "properties": {
+    "finding_id": {"type": "string", "format": "uuid"},
+    "run_id": {"type": "string", "format": "uuid"},
+    "case_id": {"type": "string", "format": "uuid"},
+    "severity": {"enum": ["info", "low", "medium", "high"]},
+    "kind": {"enum": ["crash", "timeout", "scope_escape", "privileged_activity", "monitor_error"]},
+    "summary": {"type": "string", "minLength": 1},
+    "artifact_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    }
+  }
+}

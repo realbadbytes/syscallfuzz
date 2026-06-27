@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "corpus_revision": "linux-x86_64-pointer-smoke@1",
+  "abi": "linux-x86_64",
+  "syscalls": [
+    {
+      "case_id": "getcwd-out-buffer",
+      "syscall": "getcwd",
+      "syscall_nr": 79,
+      "args": [
+        {"name": "buf", "type": "out_buffer", "value": "4096"},
+        {"name": "size", "type": "size_t", "value": "4096"}
+      ]
+    }
+  ]
+}

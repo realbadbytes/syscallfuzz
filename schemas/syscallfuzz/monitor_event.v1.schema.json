@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://talus.local/schemas/syscallfuzz/monitor_event.v1.schema.json",
+  "title": "syscallfuzz.monitor_event",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["event_id", "pid", "tid", "euid", "egid", "cap_effective", "scope", "event_kind"],
+  "properties": {
+    "event_id": {"type": "string", "format": "uuid"},
+    "pid": {"type": "integer", "minimum": 1},
+    "tid": {"type": "integer", "minimum": 1},
+    "euid": {"type": "integer", "minimum": 0},
+    "egid": {"type": "integer", "minimum": 0},
+    "cap_effective": {"type": "string", "pattern": "^[0-9a-fA-F]{16}$"},
+    "scope": {"enum": ["child", "cgroup", "pid_allowlist"]},
+    "event_kind": {"enum": ["process_exec", "process_exit", "syscall_enter", "syscall_exit", "scope_violation", "monitor_error"]},
+    "syscall": {"type": "string"},
+    "syscall_nr": {"type": "integer", "minimum": 0},
+    "return_code": {"type": "integer"},
+    "cgroup_hash": {"type": "string"}
+  }
+}

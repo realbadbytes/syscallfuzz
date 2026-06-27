@@ -1,0 +1,16 @@
+{
+  "seed": 1234,
+  "kernel_release": "6.8.0-lab",
+  "corpus_revision": "linux-6.8-x86_64@sha256:1111",
+  "artifact_root": "runs/demo",
+  "budget": {
+    "max_cases": 1,
+    "per_case_timeout_ms": 250
+  },
+  "scope": {
+    "mode": "children"
+  },
+  "mutator_sequence": [
+    "boundary_integer"
+  ]
+}

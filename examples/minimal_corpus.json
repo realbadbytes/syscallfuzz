@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "corpus_revision": "linux-6.8-x86_64@sha256:1111",
+  "abi": "linux-x86_64",
+  "syscalls": [
+    {
+      "case_id": "openat-empty-path",
+      "syscall": "openat",
+      "syscall_nr": 257,
+      "args": [
+        {"name": "dfd", "type": "int", "value": "-100"},
+        {"name": "filename", "type": "cstring", "value": ""},
+        {"name": "flags", "type": "int", "value": "0"},
+        {"name": "mode", "type": "int", "value": "0"}
+      ]
+    }
+  ]
+}

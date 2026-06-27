@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://talus.local/schemas/syscallfuzz/envelope.v1.schema.json",
+  "title": "syscallfuzz.envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "schema_version", "producer", "run_id", "timestamp_unix_ns", "payload"],
+  "properties": {
+    "schema": {
+      "enum": [
+        "syscallfuzz.run_manifest",
+        "syscallfuzz.corpus",
+        "syscallfuzz.monitor_event",
+        "syscallfuzz.finding"
+      ]
+    },
+    "schema_version": {"const": "1.0.0"},
+    "producer": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "format": "uuid"},
+    "timestamp_unix_ns": {"type": "integer", "minimum": 0},
+    "payload": {"type": "object"}
+  }
+}
